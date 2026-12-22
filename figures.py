@@ -73,11 +73,11 @@ def fig3(results, out):
     d = pd.read_csv(results / "scores_pooled.csv").set_index(["detector", "rule"])
     order = ["C2", "C1", "C3", "C4", "C5"]  # by resulting prevalence
     lab = {"C2": "Crop to\nflood box", "C1": "Permanent\nwater as flood", "C3": "Drop flood-\nfree tiles",
-           "C4": "Drop tiles under\n1 % flood", "C5": "Drop tiles under\n2 % flood"}
+           "C4": "Drop tiles\n< 1 % flood", "C5": "Drop tiles\n< 2 % flood"}
     C_PREV, C_DIFF, C_SPEC = CB["orange"], CB["blue"], "#B8B8B8"
     Hb, OFF = 0.27, 0.15  # bar height and offset of the two bars of a rule
     W, H = COL_W, COL_W + 0.12
-    l_in, r_in, t_in, leg_in, xl_in = 1.12, 0.05, 0.24, 0.40, 0.40
+    l_in, r_in, t_in, leg_in, xl_in = 0.86, 0.05, 0.24, 0.40, 0.40
     b_in = leg_in + 0.10 + xl_in
     GAP = 0.10; pw = (W - l_in - r_in - GAP) / 2
     fig = plt.figure(figsize=(W, H))
