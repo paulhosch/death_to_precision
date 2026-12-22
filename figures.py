@@ -2,7 +2,7 @@
 
 Fig. 2: scores of one fixed model (recall 0.70, specificity 0.95) as the flood prevalence changes.
 Fig. 3: change in precision (split into prevalence part and difficulty part) and in specificity of the
-same maps under each curation rule, relative to the uncurated test set; from results/scores_pooled.csv.
+same maps under each curation rule; from results/scores_pooled.csv.
 Usage: python figures.py [--results results] [--out figures]
 """
 import argparse
@@ -102,11 +102,13 @@ def fig3(results, out):
         ax.set_xticks([0, 0.2]); ax.set_xticklabels(["0", "0.2"]); ax.set_xticks([-0.1, 0.1, 0.3], minor=True)
         ax.tick_params(axis="y", length=0)
         ax.spines[["top", "right", "left"]].set_visible(False)
-        ax.set_yticks(ys)
-        ax.set_yticklabels([f"{lab[r]}\n$\\pi$ = {d.loc[('unet', r)].pi * 100:.1f} %" for r in order] if i == 0 else [])
-        if i == 0:
-            for t in ax.get_yticklabels(): t.set_linespacing(1.05)
-    fig.text((l_in + pw + GAP / 2) / W, (leg_in + 0.10) / H, "Score change on the same classification", ha="center", va="bottom")
+        ax.set_yticks(ys); ax.set_yticklabels([])
+        if i == 0:  # rule name, and below it its prevalence one point smaller
+            for y, r in zip(ys, order):
+                kw = dict(xy=(0, y), xycoords=("axes fraction", "data"), textcoords="offset points", ha="right", linespacing=1.05)
+                ax.annotate(lab[r], xytext=(-3.5, -4), va="bottom", **kw)
+                ax.annotate(f"$\\pi$ = {d.loc[('unet', r)].pi * 100:.1f} %", xytext=(-3.5, -4), va="top", fontsize=PT - 1, **kw)
+    fig.text((l_in + pw + GAP / 2) / W, (leg_in + 0.10) / H, "Score change relative to no curation", ha="center", va="bottom")
     handles = [Patch(color=C_DIFF), Patch(color=C_SPEC), Patch(color=C_PREV), Line2D([], [], ls="", marker="o", color="k", ms=3.5)]
     labels = ["Precision difficulty part", "Specificity change", "Precision prevalence part", "Precision net change"]
     fig.legend(handles, labels, loc="lower center", bbox_to_anchor=(0.5, 0.02 / H), ncol=2, handlelength=1.0, columnspacing=0.4)
