@@ -8,12 +8,11 @@ for the maps unet_s0, unet_s1, unet_s2 (U-Net seeds, from train_unet.py) and ots
 Reference classes, from the Kuro Siwo label only: flood (mask 2), permanent water (mask 1),
 dry (mask 0); a pixel is no data where valid_mask != 1 or either post-event polarisation has no
 backscatter (<= 0). U-Net: water = argmax class is permanent water or flood. Otsu: water =
-post-event VV (dB, stored as float16 as in our chip store) below the event's Otsu threshold.
+post-event VV (dB, from float16 values) below the event's Otsu threshold.
 
 Two tilings are written (column `tiling`): `full`, the tiles as released, and `crop`, the same
 tiles after cropping each area of interest to its flood bounding box padded by 10 % of its
-extent per side (pixels outside count as no data); the crop rule needs pixel positions, so it is
-counted here. Tiles are placed on each area's tile grid from their footprints.
+extent per side (pixels outside count as no data).
 
 Usage: python pipeline/tile_counts.py --shards KURO_SIWO/test_GRD --runs runs --out data
 """

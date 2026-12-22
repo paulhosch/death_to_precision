@@ -3,9 +3,9 @@
 Code, tile-level data and study review behind the IGARSS 2027 paper
 "Death to Precision, Long Live Recall and Specificity in Flood Mapping".
 
-The paper re-curates the Kuro Siwo test set with five rules that public flood benchmarks use,
-keeps the flood maps of a U-Net and of the Otsu threshold fixed, and shows that precision (and every
-score built on it) rises with the test set's flood prevalence while specificity falls.
+The paper applies five curation rules used by public flood benchmarks to the Kuro Siwo test set,
+keeps the flood maps of a U-Net and of an Otsu threshold fixed, and shows that precision rises with
+the test set's flood prevalence while specificity falls.
 
 ## Reproduce the paper's numbers (seconds, no GPU, no raw data)
 
@@ -15,15 +15,9 @@ python analysis.py      # results/*.csv and results/numbers.md
 python figures.py       # figures/fig2_*.pdf, figures/fig3_*.pdf
 ```
 
-The paper set the figure text with LaTeX in Times. `figures.py` and `fig1/scripts/plot_fig1.py`
-use a Times-metric font instead (Times New Roman, Nimbus Roman or Liberation Serif, whichever is
-installed), so they need no LaTeX; the plotted content is the same. Prevalence is given in percent,
-scores as decimals.
-
 `analysis.py` reads only `data/tile_counts.csv`: one row per 224 x 224 px tile of the Kuro Siwo
 test set (10 events, 15,896 tiles) with its pixel count per reference class and, for each map,
-the pixels it calls water within each class. Every curation rule is a choice of tiles and of the
-positive class, so the counts are all that Sections III and IV need.
+the pixels it calls water within each class.
 
 | file | what it holds |
 |---|---|
@@ -48,8 +42,8 @@ Maps: `unet_s0`, `unet_s1`, `unet_s2` (three U-Net seeds; the paper sums their c
 
 ## Rebuild the tile counts from the raw data (optional, GPU)
 
-`pipeline/` documents how the maps were made. It needs the Kuro Siwo GRD webdataset
-(huggingface.co/datasets/orion-ai-lab/Kuro-Siwo-Webdataset, all 43 events) and a GPU.
+`pipeline/` makes the maps. It needs the Kuro Siwo GRD webdataset
+(huggingface.co/datasets/orion-ai-lab/Kuro-Siwo-Webdataset) and a GPU.
 
 ```bash
 pip install -r requirements.txt
@@ -58,23 +52,16 @@ for s in 0 1 2; do python pipeline/train_unet.py --seed $s --chips data/chips --
 python pipeline/tile_counts.py --shards KURO_SIWO/GRD --runs runs --otsu data/otsu_thresholds.csv --out data
 ```
 
-The U-Net follows the best U-Net of the Kuro Siwo benchmark (ResNet-50 encoder, post- and
-two pre-event VV+VH images, three classes); see `pipeline/train_unet.py` and `NOTICE`. Training
-takes about 30 min per seed on one GPU. GPU training is not bit-for-bit deterministic, so retrained
-maps will differ slightly from the released counts. Given our three trained models, `tile_counts.py`
-reproduces `data/tile_counts.csv` exactly, and recomputes the Otsu thresholds in
-`data/otsu_thresholds.csv` exactly.
+The U-Net follows the best U-Net of the Kuro Siwo benchmark (see `NOTICE`). GPU training is not
+deterministic, so retrained maps differ slightly from the released counts.
 
 ## Fig. 1
 
-`fig1/` rebuilds Fig. 1 (one flood in five datasets) from the label files of each dataset; see
-`fig1/README.md` for the steps and the licence of each input.
+`fig1/` builds Fig. 1 from the label files of each dataset (see `fig1/README.md`).
 
 ## Study review
 
-`review/studies.csv` codes 75 studies that report results on nine public flood benchmarks: which
-scores they report, which one they rank by, and whether they state their test prevalence.
-`review/README.md` describes how the studies were found and what each column holds.
+`review/studies.csv` lists the 75 reviewed studies and how each evaluates its flood maps (see `review/README.md`).
 
 ## Licence
 
