@@ -62,7 +62,7 @@ def main():
             hi = Polygon([[x0, y0], [x0, y0 + h], [x0 + w, y0 + h]], closed=True, facecolor=tuple(base[5, 5]), edgecolor="none", transform=trans)
             fr = Rectangle((x0, y0), w, h, facecolor="none", edgecolor="#9A9A9A", linewidth=0.5, transform=trans)
             return [hi, lo, fr]
-    nl = Patch(label="not labelled (© OpenStreetMap)")
+    nl = Patch(label="not labelled dry / wet (© OpenStreetMap)")
     handles = [Patch(facecolor=LAB, label="labelled, dry"), Patch(facecolor=FLOOD, label="flood / water"),
                Patch(facecolor=PERM, label="separate permanent water"), nl]
     fig.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.5, PAD / H), ncol=4, handleheight=0.8,
