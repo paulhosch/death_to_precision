@@ -19,9 +19,9 @@ INK = "#222222"
 LAB, FLOOD, PERM = hexrgb("#8D6544"), hexrgb("#56B4E9"), hexrgb("#0173B2")  # dry brown, light blue, blue (seaborn colorblind)
 WATER_GREY = tuple((255 - 0.42 * (255 - 0x79)) / 255 for _ in range(3))  # basemap water tint (build_osm_basemap.py)
 TEXT_W, PT, WKM, SKM, PAD, GAP = 7.16, 10, 36.0, 10.0, 0.03, 0.10
-DS = [("mmflood", "MMFlood [1]", "14 Sep 2019"), ("cems", "CEMS [2]", "16 Sep 2019"),
-      ("worldfloods", "WorldFloods [3]", "18 Sep 2019"), ("sen1floods11", "Sen1Floods11 [4]", "18 Sep 2019"),
-      ("floodplanet", "FloodPlanet [5]", "18 Sep 2019")]  # by label date; [n] = reference number in the paper
+DS = [("mmflood", "MMFlood [1]", "14 Sep"), ("cems", "CEMS [2]", "16 Sep"),
+      ("worldfloods", "WorldFloods [3]", "18 Sep"), ("sen1floods11", "Sen1Floods11 [4]", "18 Sep"),
+      ("floodplanet", "FloodPlanet [5]", "18 Sep")]  # by label date; [n] = reference number in the paper
 SEPARATE_PW = ("mmflood", "cems")  # datasets with a separate permanent water class; drawn from OSM water, display only
 
 
