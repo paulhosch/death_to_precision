@@ -103,7 +103,7 @@ def fig3(results, out):
         ax.tick_params(axis="y", length=0)
         ax.spines[["top", "right", "left"]].set_visible(False)
         ax.set_yticks(ys)
-        ax.set_yticklabels([f"{lab[r]}\n($\\pi$ = {d.loc[('unet', r)].pi * 100:.1f} %)" for r in order] if i == 0 else [])
+        ax.set_yticklabels([f"{lab[r]}\n$\\pi$ = {d.loc[('unet', r)].pi * 100:.1f} %" for r in order] if i == 0 else [])
         if i == 0:
             for t in ax.get_yticklabels(): t.set_linespacing(1.05)
     fig.text((l_in + pw + GAP / 2) / W, (leg_in + 0.10) / H, "Score change on the same classification", ha="center", va="bottom")
