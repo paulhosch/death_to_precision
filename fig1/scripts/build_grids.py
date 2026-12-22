@@ -7,7 +7,7 @@ dataset are merged by per-cell maximum. One label date per dataset:
   WorldFloods  v2 ground truth EMSR388 AOI06 + AOI07 GRA (Pleiades, 18 Sep 2019), all water
   Sen1Floods11 hand labels of the 30 Spain chips (Sentinel-2, 18 Sep 2019), all water
   FloodPlanet  Spain labels (PlanetScope, 18 Sep 2019), all water
-Also pw = OSM water (data/osm_water.json), drawn for display only in the flood-only panels.
+Also pw_osm = OSM inland water (data/osm_water.json) and sea (cache/basemap_osm.npz), drawn for display only in the flood-only panels.
 Output cache/grids.npz."""
 import glob, json
 import numpy as np, rasterio, shapefile
@@ -55,6 +55,9 @@ for e in json.load(open("data/osm_water.json"))["elements"]:
 pw = rasterize([(x, 1) for x in outer] + [(x, 0) for x in inner], out_shape=(H * F, W * F),
                transform=from_bounds(X0, Y0, X1, Y1, W * F, H * F), fill=0, dtype="uint8")
 g["pw_osm"] = pw.reshape(H, F, W, F).mean(axis=(1, 3)).astype(np.float32)
+# OSM maps the sea as natural=coastline, not as a water polygon: take it from the basemap (build_osm_basemap.py, run first)
+sea = np.load("cache/basemap_osm.npz")["sea"].reshape(H, 2, W, 2).mean(axis=(1, 3)).astype(np.float32)
+g["pw_osm"] = np.maximum(g["pw_osm"], sea)
 import os; os.makedirs("cache", exist_ok=True)
 np.savez_compressed("cache/grids.npz", **g)
 for k in ("mmflood", "cems", "worldfloods", "sen1floods11", "floodplanet"):

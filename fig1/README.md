@@ -31,5 +31,5 @@ pi = positive pixels / labelled pixels inside the window, over each dataset's ow
 - FloodPlanet: dc.cyverse.org/dataset/floodplanet, Open Data Commons PDDL.
 - Sen1Floods11: Bonafilia et al. 2020, github.com/cloudtostreet/Sen1Floods11; no licence stated, so
   not redistributed, fetched by `scripts/fetch_sen1floods11.sh`.
-- Basemap and light-blue permanent water (display only, not used in pi): © OpenStreetMap
+- Basemap and separate permanent water, inland and sea (display only, not used in pi): © OpenStreetMap
   contributors, ODbL (`data/osm_base.json`, `data/osm_water.json`, Overpass API, 21 Dec 2026).
