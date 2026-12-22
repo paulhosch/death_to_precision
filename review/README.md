@@ -3,11 +3,10 @@
 `studies.csv` lists the 75 studies behind the review numbers in the paper, one row per study.
 Each study reports its own results for binary flood or water mapping on at least one of nine
 public benchmarks: Sen1Floods11, UNOSAT, MMFlood, WorldFloods, Kuro Siwo, S1S2-Water,
-UrbanSARFloods, STURM-Flood and FloodPlanet. The studies were found through arXiv and through
-the works citing the benchmark papers (OpenAlex), and run from 2021 to 2026. The table is a
-sample, not a complete census.
+UrbanSARFloods, STURM-Flood and FloodPlanet. The studies were found through
+the works citing the benchmark papers (OpenAlex), and run from 2021 to 2026. 
 
-For each study, the evaluation design was read from its full text and compared on these fields:
+For each study, the evaluation design was compared on these fields:
 
 | column | meaning |
 |---|---|
