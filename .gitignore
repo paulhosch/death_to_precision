@@ -1,0 +1,8 @@
+results/
+figures/
+fig1/cache/
+fig1/figures/
+fig1/data/sen1floods11_LabelHand_Spain/
+__pycache__/
+data/chips/
+runs/
