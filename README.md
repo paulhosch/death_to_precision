@@ -74,7 +74,7 @@ reproduces `data/tile_counts.csv` exactly, and recomputes the Otsu thresholds in
 
 `review/studies.csv` codes 75 studies that report results on nine public flood benchmarks: which
 scores they report, which one they rank by, and whether they state their test prevalence.
-`review/README.md` describes the search, the coding rules and their limits.
+`review/README.md` describes how the studies were found and what each column holds.
 
 ## Licence
 
