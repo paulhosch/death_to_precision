@@ -1,4 +1,4 @@
-"""Our own Fig. 1 basemap from OpenStreetMap (ODbL, (c) OpenStreetMap contributors), so the figure can be released.
+"""Fig. 1 basemap from OpenStreetMap (ODbL, (c) OpenStreetMap contributors).
 Layers (data/osm_base.json, data/osm_water.json, Overpass): sea from natural=coastline, inland water
 (natural=water, waterway=riverbank, landuse=reservoir), built-up land use (residential, industrial, commercial,
 retail), main roads (motorway, trunk, primary, secondary). Greys are tints of the seaborn muted grey #797979.

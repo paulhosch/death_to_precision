@@ -3,8 +3,6 @@
 Fig. 2: scores of one fixed model (recall 0.70, specificity 0.95) as the flood prevalence changes.
 Fig. 3: change in precision (split into prevalence part and difficulty part) and in specificity of the
 same maps under each curation rule, relative to the uncurated test set; from results/scores_pooled.csv.
-Both are drawn at the paper's column width (3.5 in) with text at 10 pt. The paper set the figure text with
-LaTeX (Times); this script uses a Times-metric font so it needs no LaTeX. Fig. 1 is built in fig1/.
 Usage: python figures.py [--results results] [--out figures]
 """
 import argparse

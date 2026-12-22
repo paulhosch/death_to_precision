@@ -7,8 +7,7 @@ python scripts/build_osm_basemap.py    # -> cache/basemap_osm.npz
 python scripts/build_grids.py          # -> cache/grids.npz, prints pi per dataset
 python scripts/plot_fig1.py            # -> figures/fig1_vegabaja.{pdf,png}
 ```
-Run from this folder. `scripts/fetch_osm_base.sh` refreshes the OpenStreetMap layers from the
-Overpass API (optional; the files used for the paper are in `data/`).
+Run from this folder. `scripts/fetch_osm_base.sh` re-downloads the OpenStreetMap layers (optional).
 
 Window: 36 x 36 km in UTM 30N (EPSG:32630), x 676-712 km, y 4210-4246 km, on a 50 m grid.
 pi = positive pixels / labelled pixels inside the window, over each dataset's own labelled area.
@@ -31,5 +30,4 @@ pi = positive pixels / labelled pixels inside the window, over each dataset's ow
 - FloodPlanet: dc.cyverse.org/dataset/floodplanet, Open Data Commons PDDL.
 - Sen1Floods11: Bonafilia et al. 2020, github.com/cloudtostreet/Sen1Floods11; no licence stated, so
   not redistributed, fetched by `scripts/fetch_sen1floods11.sh`.
-- Basemap and separate permanent water, inland and sea (display only, not used in pi): © OpenStreetMap
-  contributors, ODbL (`data/osm_base.json`, `data/osm_water.json`, Overpass API, 21 Dec 2026).
+- Basemap and permanent water (display only, not used in pi): © OpenStreetMap contributors, ODbL.
