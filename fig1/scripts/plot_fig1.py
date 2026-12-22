@@ -1,8 +1,7 @@
 """Fig. 1: the same 36 x 36 km window of the Vega Baja flood (EMSR388, Sep 2019) in five flood datasets.
 Inputs: cache/grids.npz (build_grids.py), cache/basemap_osm.npz (build_osm_basemap.py).
 pi = sum of positive fractions over labelled cells (valid > 0.5) / number of labelled cells, each dataset's own
-labelled area inside the window. Output figures/fig1_vegabaja.{pdf,png}, 7.16 in wide (IEEE two-column), text at 10 pt.
-The paper set the figure text with LaTeX (Times); this script uses a Times-metric font so it needs no LaTeX."""
+labelled area inside the window. Output figures/fig1_vegabaja.{pdf,png}."""
 import os
 import numpy as np
 import matplotlib

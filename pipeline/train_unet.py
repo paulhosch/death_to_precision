@@ -10,8 +10,7 @@ The recipe follows github.com/Orion-AI-Lab/KuroSiwo (MIT licence, commit 4347ed1
              shuffled, no augmentation, Adam lr 1e-3, CosineAnnealingLR(T_max = batches per epoch)
              stepped once per epoch, cross-entropy ignoring class 3 (no data), mixed precision
   selection  checkpoint with the best validation mean IoU over the 3 classes
-Deviation: bf16 autocast instead of fp16 with a gradient scaler (their torch version does not run
-on our GPU).
+Deviation: bf16 autocast instead of fp16 with a gradient scaler.
 After training, the best checkpoint predicts the test chips and stores the 3-class argmax
 (pred_test_argmax.npy, chip order in pred_test_chips.csv).
 Usage: python pipeline/train_unet.py --seed 0 --chips data/chips --out runs/unet_s0

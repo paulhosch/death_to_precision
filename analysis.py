@@ -1,4 +1,4 @@
-"""Re-curate the Kuro Siwo test set and score fixed flood maps: every number of Sections III-IV.
+"""Apply five curation rules to the Kuro Siwo test set and score the same flood maps: the numbers of Sections III-IV.
 
 Input : data/tile_counts.csv  (one row per 224 x 224 px tile of the Kuro Siwo test set; see README)
 Output: results/*.csv and results/numbers.md
