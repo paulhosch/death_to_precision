@@ -107,8 +107,8 @@ def fig3(results, out):
         if i == 0:
             for t in ax.get_yticklabels(): t.set_linespacing(1.05)
     fig.text((l_in + pw + GAP / 2) / W, (leg_in + 0.10) / H, "Score change on the same classification", ha="center", va="bottom")
-    handles = [Patch(color=C_PREV), Line2D([], [], ls="", marker="o", color="k", ms=3.5), Patch(color=C_DIFF), Patch(color=C_SPEC)]
-    labels = ["Precision prevalence part", "Precision net change", "Precision difficulty part", "Specificity change"]
+    handles = [Patch(color=C_DIFF), Patch(color=C_SPEC), Patch(color=C_PREV), Line2D([], [], ls="", marker="o", color="k", ms=3.5)]
+    labels = ["Precision difficulty part", "Specificity change", "Precision prevalence part", "Precision net change"]
     fig.legend(handles, labels, loc="lower center", bbox_to_anchor=(0.5, 0.02 / H), ncol=2, handlelength=1.0, columnspacing=0.4)
     save(fig, out / "fig3_precision_specificity")
 
