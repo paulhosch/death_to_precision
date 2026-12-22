@@ -61,7 +61,7 @@ deterministic, so retrained maps differ slightly from the released counts.
 
 ## Study review
 
-`review/studies.csv` lists the 75 reviewed studies and how each evaluates its flood maps (see `review/README.md`).
+`review/studies.csv` lists the 109 reviewed studies and how each evaluates its flood maps (see `review/README.md`).
 
 ## Licence
 
