@@ -2,7 +2,7 @@
 
 Fig. 2: scores of one fixed model (recall 0.70, specificity 0.95) as the flood prevalence changes.
 Fig. 3: change in precision (split into prevalence part and difficulty part) and in specificity of the
-same maps under each curation rule, relative to the uncurated test set; from results/scores_pooled.csv.
+same maps under each curation rule; from results/scores_pooled.csv.
 Usage: python figures.py [--results results] [--out figures]
 """
 import argparse
@@ -73,11 +73,11 @@ def fig3(results, out):
     d = pd.read_csv(results / "scores_pooled.csv").set_index(["detector", "rule"])
     order = ["C2", "C1", "C3", "C4", "C5"]  # by resulting prevalence
     lab = {"C2": "Crop to\nflood box", "C1": "Permanent\nwater as flood", "C3": "Drop flood-\nfree tiles",
-           "C4": "Drop tiles under\n1 % flood", "C5": "Drop tiles under\n2 % flood"}
+           "C4": "Drop tiles\n< 1 % flood", "C5": "Drop tiles\n< 2 % flood"}
     C_PREV, C_DIFF, C_SPEC = CB["orange"], CB["blue"], "#B8B8B8"
     Hb, OFF = 0.27, 0.15  # bar height and offset of the two bars of a rule
     W, H = COL_W, COL_W + 0.12
-    l_in, r_in, t_in, leg_in, xl_in = 1.12, 0.05, 0.24, 0.40, 0.40
+    l_in, r_in, t_in, leg_in, xl_in = 0.86, 0.05, 0.24, 0.40, 0.40
     b_in = leg_in + 0.10 + xl_in
     GAP = 0.10; pw = (W - l_in - r_in - GAP) / 2
     fig = plt.figure(figsize=(W, H))
@@ -102,13 +102,15 @@ def fig3(results, out):
         ax.set_xticks([0, 0.2]); ax.set_xticklabels(["0", "0.2"]); ax.set_xticks([-0.1, 0.1, 0.3], minor=True)
         ax.tick_params(axis="y", length=0)
         ax.spines[["top", "right", "left"]].set_visible(False)
-        ax.set_yticks(ys)
-        ax.set_yticklabels([f"{lab[r]}\n($\\pi$ = {d.loc[('unet', r)].pi * 100:.1f} %)" for r in order] if i == 0 else [])
-        if i == 0:
-            for t in ax.get_yticklabels(): t.set_linespacing(1.05)
-    fig.text((l_in + pw + GAP / 2) / W, (leg_in + 0.10) / H, "Score change on the same classification", ha="center", va="bottom")
-    handles = [Patch(color=C_PREV), Line2D([], [], ls="", marker="o", color="k", ms=3.5), Patch(color=C_DIFF), Patch(color=C_SPEC)]
-    labels = ["Precision prevalence part", "Precision net change", "Precision difficulty part", "Specificity change"]
+        ax.set_yticks(ys); ax.set_yticklabels([])
+        if i == 0:  # rule name, and below it its prevalence one point smaller
+            for y, r in zip(ys, order):
+                kw = dict(xy=(0, y), xycoords=("axes fraction", "data"), textcoords="offset points", ha="right", linespacing=1.05)
+                ax.annotate(lab[r], xytext=(-3.5, -4), va="bottom", **kw)
+                ax.annotate(f"$\\pi$ = {d.loc[('unet', r)].pi * 100:.1f} %", xytext=(-3.5, -4), va="top", fontsize=PT - 1, **kw)
+    fig.text((l_in + pw + GAP / 2) / W, (leg_in + 0.10) / H, "Score change relative to no curation", ha="center", va="bottom")
+    handles = [Patch(color=C_DIFF), Patch(color=C_SPEC), Patch(color=C_PREV), Line2D([], [], ls="", marker="o", color="k", ms=3.5)]
+    labels = ["Precision difficulty part", "Specificity change", "Precision prevalence part", "Precision net change"]
     fig.legend(handles, labels, loc="lower center", bbox_to_anchor=(0.5, 0.02 / H), ncol=2, handlelength=1.0, columnspacing=0.4)
     save(fig, out / "fig3_precision_specificity")
 

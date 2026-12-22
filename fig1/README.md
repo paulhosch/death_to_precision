@@ -15,10 +15,10 @@ pi = positive pixels / labelled pixels inside the window, over each dataset's ow
 | panel | input in `data/` | label date | positive class |
 |---|---|---|---|
 | MMFlood | `mmflood_EMSR388/` (EMSR388-1 masks) | 14 Sep 2019 | flood only |
-| CEMS | `cems_EMSR388_AOI02_DEL_MONIT01/` (Copernicus EMS rapid mapping vectors) | 16 Sep 2019 | flood only |
-| WorldFloods | `worldfloods_v2_gt/` (EMSR388 AOI06 + AOI07) | 18 Sep 2019 | all water |
 | Sen1Floods11 | `sen1floods11_LabelHand_Spain/` (fetched, 30 hand-labelled chips) | 18 Sep 2019 | all water |
+| CEMS | `cems_EMSR388_AOI02_DEL_MONIT01/` (Copernicus EMS rapid mapping vectors) | 16 Sep 2019 | flood only |
 | FloodPlanet | `floodplanet_Spain_labels/` (20 chips) | 18 Sep 2019 | all water |
+| WorldFloods | `worldfloods_v2_gt/` (EMSR388 AOI06 + AOI07) | 18 Sep 2019 | all water |
 
 ## Sources and licences of `data/`
 

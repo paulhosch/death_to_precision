@@ -19,9 +19,9 @@ INK = "#222222"
 LAB, FLOOD, PERM = hexrgb("#8D6544"), hexrgb("#56B4E9"), hexrgb("#0173B2")  # dry brown, light blue, blue (seaborn colorblind)
 WATER_GREY = tuple((255 - 0.42 * (255 - 0x79)) / 255 for _ in range(3))  # basemap water tint (build_osm_basemap.py)
 TEXT_W, PT, WKM, SKM, PAD, GAP = 7.16, 10, 36.0, 10.0, 0.03, 0.10
-DS = [("mmflood", "MMFlood [1]", "14 Sep 2019"), ("cems", "CEMS [2]", "16 Sep 2019"),
-      ("worldfloods", "WorldFloods [3]", "18 Sep 2019"), ("sen1floods11", "Sen1Floods11 [4]", "18 Sep 2019"),
-      ("floodplanet", "FloodPlanet [5]", "18 Sep 2019")]  # by label date; [n] = reference number in the paper
+DS = [("mmflood", "MMFlood [1]", "14 Sep"), ("sen1floods11", "Sen1Floods11 [2]", "18 Sep"),
+      ("cems", "CEMS [3]", "16 Sep"), ("floodplanet", "FloodPlanet [4]", "18 Sep"),
+      ("worldfloods", "WorldFloods [5]", "18 Sep")]  # by increasing prevalence; [n] = reference number in the paper
 SEPARATE_PW = ("mmflood", "cems")  # datasets with a separate permanent water class; drawn from OSM water, display only
 
 
@@ -48,12 +48,13 @@ def main():
         ax.imshow(rgba, origin="upper", extent=ext, interpolation="nearest")
         ax.set_xlim(0, WKM); ax.set_ylim(0, WKM); ax.set_xticks([]); ax.set_yticks([])
         for sp in ax.spines.values(): sp.set_visible(False)
-        ax.set_title(f"{name}\n{date}\n$\\pi$ = {100 * pi:.0f} %", linespacing=1.15)
+        ax.set_title(f"{name}\n$\\pi$ = {100 * pi:.0f} %", linespacing=1.15)
+        ax.text(1.0, WKM - 1.0, date, ha="left", va="top", fontsize=PT - 1)  # label date
         print(f"{name:17s} pi = {pi:.4f}, labelled {s.sum() * 0.0025:.1f} km2")
-    a = axes[-1]; x0, yb = WKM - 1.5 - SKM, 2.0
+    a = axes[-1]; x0, yb = WKM - 1.5 - SKM, 1.0
     a.plot([x0, x0 + SKM], [yb, yb], color=INK, lw=1.5, solid_capstyle="butt")
     for x in (x0, x0 + SKM): a.plot([x, x], [yb, yb + 1.2], color=INK, lw=1.0, solid_capstyle="butt")
-    a.text(x0 + SKM / 2, yb + 1.8, f"{SKM:.0f} km", ha="center", va="bottom")
+    a.text(x0 + SKM / 2, yb + 1.2, f"{SKM:.0f} km", ha="center", va="bottom")
 
     class SplitHandler(HandlerBase):  # "not labelled": box split diagonally into the basemap's land and water grey
         def create_artists(self, legend, orig, x0, y0, w, h, fs, trans):
@@ -61,7 +62,7 @@ def main():
             hi = Polygon([[x0, y0], [x0, y0 + h], [x0 + w, y0 + h]], closed=True, facecolor=tuple(base[5, 5]), edgecolor="none", transform=trans)
             fr = Rectangle((x0, y0), w, h, facecolor="none", edgecolor="#9A9A9A", linewidth=0.5, transform=trans)
             return [hi, lo, fr]
-    nl = Patch(label="not labelled")
+    nl = Patch(label="not labelled dry / wet (© OpenStreetMap)")
     handles = [Patch(facecolor=LAB, label="labelled, dry"), Patch(facecolor=FLOOD, label="flood / water"),
                Patch(facecolor=PERM, label="separate permanent water"), nl]
     fig.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.5, PAD / H), ncol=4, handleheight=0.8,
