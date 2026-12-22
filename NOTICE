@@ -1,0 +1,8 @@
+pipeline/train_unet.py re-implements the U-Net training recipe of the Kuro Siwo benchmark
+(github.com/Orion-AI-Lab/KuroSiwo, commit 4347ed1), which is distributed under the MIT License:
+
+  Copyright (c) 2024 Orion Lab
+  (full licence text: https://github.com/Orion-AI-Lab/KuroSiwo/blob/main/LICENSE)
+
+The Kuro Siwo data are not included; they are available from
+https://huggingface.co/datasets/orion-ai-lab/Kuro-Siwo-Webdataset under the dataset's own licence.

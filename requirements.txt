@@ -1,0 +1,8 @@
+# analysis.py and figures.py
+numpy>=2.0
+pandas>=2.0
+matplotlib>=3.8
+# pipeline/ (only to rebuild data/tile_counts.csv from the raw data)
+torch==2.13.0
+segmentation_models_pytorch==0.5.0
+timm==1.0.27
