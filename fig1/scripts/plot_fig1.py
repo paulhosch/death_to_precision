@@ -9,6 +9,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.legend_handler import HandlerBase
 from matplotlib.patches import Patch, Polygon, Rectangle
+from matplotlib.patheffects import withStroke
 from matplotlib.transforms import Bbox
 
 
@@ -48,7 +49,9 @@ def main():
         ax.imshow(rgba, origin="upper", extent=ext, interpolation="nearest")
         ax.set_xlim(0, WKM); ax.set_ylim(0, WKM); ax.set_xticks([]); ax.set_yticks([])
         for sp in ax.spines.values(): sp.set_visible(False)
-        ax.set_title(f"{name}\n{date}\n$\\pi$ = {100 * pi:.0f} %", linespacing=1.15)
+        ax.set_title(f"{name}\n$\\pi$ = {100 * pi:.0f} %", linespacing=1.15)
+        ax.text(WKM - 1.5, WKM - 0.15, date, ha="right", va="top",  # label date, top right
+                path_effects=[withStroke(linewidth=2, foreground=tuple(base[5, 5]))])
         print(f"{name:17s} pi = {pi:.4f}, labelled {s.sum() * 0.0025:.1f} km2")
     a = axes[-1]; x0, yb = WKM - 1.5 - SKM, 2.0
     a.plot([x0, x0 + SKM], [yb, yb], color=INK, lw=1.5, solid_capstyle="butt")
