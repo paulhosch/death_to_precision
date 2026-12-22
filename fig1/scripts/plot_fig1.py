@@ -19,9 +19,9 @@ INK = "#222222"
 LAB, FLOOD, PERM = hexrgb("#8D6544"), hexrgb("#56B4E9"), hexrgb("#0173B2")  # dry brown, light blue, blue (seaborn colorblind)
 WATER_GREY = tuple((255 - 0.42 * (255 - 0x79)) / 255 for _ in range(3))  # basemap water tint (build_osm_basemap.py)
 TEXT_W, PT, WKM, SKM, PAD, GAP = 7.16, 10, 36.0, 10.0, 0.03, 0.10
-DS = [("mmflood", "MMFlood [1]", "14 Sep"), ("cems", "CEMS [2]", "16 Sep"),
-      ("worldfloods", "WorldFloods [3]", "18 Sep"), ("sen1floods11", "Sen1Floods11 [4]", "18 Sep"),
-      ("floodplanet", "FloodPlanet [5]", "18 Sep")]  # by label date; [n] = reference number in the paper
+DS = [("mmflood", "MMFlood [1]", "14 Sep"), ("sen1floods11", "Sen1Floods11 [2]", "18 Sep"),
+      ("cems", "CEMS [3]", "16 Sep"), ("floodplanet", "FloodPlanet [4]", "18 Sep"),
+      ("worldfloods", "WorldFloods [5]", "18 Sep")]  # by increasing prevalence; [n] = reference number in the paper
 SEPARATE_PW = ("mmflood", "cems")  # datasets with a separate permanent water class; drawn from OSM water, display only
 
 
@@ -51,7 +51,7 @@ def main():
         ax.set_title(f"{name}\n$\\pi$ = {100 * pi:.0f} %", linespacing=1.15)
         ax.text(1.0, WKM - 1.0, date, ha="left", va="top")  # label date
         print(f"{name:17s} pi = {pi:.4f}, labelled {s.sum() * 0.0025:.1f} km2")
-    a = axes[-1]; x0, yb = WKM - 1.5 - SKM, 2.0
+    a = axes[-1]; x0, yb = WKM - 1.5 - SKM, 1.0
     a.plot([x0, x0 + SKM], [yb, yb], color=INK, lw=1.5, solid_capstyle="butt")
     for x in (x0, x0 + SKM): a.plot([x, x], [yb, yb + 1.2], color=INK, lw=1.0, solid_capstyle="butt")
     a.text(x0 + SKM / 2, yb + 1.8, f"{SKM:.0f} km", ha="center", va="bottom")
