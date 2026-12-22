@@ -49,12 +49,12 @@ def main():
         ax.set_xlim(0, WKM); ax.set_ylim(0, WKM); ax.set_xticks([]); ax.set_yticks([])
         for sp in ax.spines.values(): sp.set_visible(False)
         ax.set_title(f"{name}\n$\\pi$ = {100 * pi:.0f} %", linespacing=1.15)
-        ax.text(1.0, WKM - 1.0, date, ha="left", va="top")  # label date
+        ax.text(1.0, WKM - 1.0, date, ha="left", va="top", fontsize=PT - 1)  # label date
         print(f"{name:17s} pi = {pi:.4f}, labelled {s.sum() * 0.0025:.1f} km2")
     a = axes[-1]; x0, yb = WKM - 1.5 - SKM, 1.0
     a.plot([x0, x0 + SKM], [yb, yb], color=INK, lw=1.5, solid_capstyle="butt")
     for x in (x0, x0 + SKM): a.plot([x, x], [yb, yb + 1.2], color=INK, lw=1.0, solid_capstyle="butt")
-    a.text(x0 + SKM / 2, yb + 1.8, f"{SKM:.0f} km", ha="center", va="bottom")
+    a.text(x0 + SKM / 2, yb + 1.2, f"{SKM:.0f} km", ha="center", va="bottom")
 
     class SplitHandler(HandlerBase):  # "not labelled": box split diagonally into the basemap's land and water grey
         def create_artists(self, legend, orig, x0, y0, w, h, fs, trans):
@@ -62,7 +62,7 @@ def main():
             hi = Polygon([[x0, y0], [x0, y0 + h], [x0 + w, y0 + h]], closed=True, facecolor=tuple(base[5, 5]), edgecolor="none", transform=trans)
             fr = Rectangle((x0, y0), w, h, facecolor="none", edgecolor="#9A9A9A", linewidth=0.5, transform=trans)
             return [hi, lo, fr]
-    nl = Patch(label="not labelled")
+    nl = Patch(label="not labelled (© OpenStreetMap)")
     handles = [Patch(facecolor=LAB, label="labelled, dry"), Patch(facecolor=FLOOD, label="flood / water"),
                Patch(facecolor=PERM, label="separate permanent water"), nl]
     fig.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.5, PAD / H), ncol=4, handleheight=0.8,
