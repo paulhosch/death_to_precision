@@ -2,7 +2,7 @@
 Layers (data/osm_base.json, data/osm_water.json, Overpass): sea from natural=coastline, inland water
 (natural=water, waterway=riverbank, landuse=reservoir), built-up land use (residential, industrial, commercial,
 retail), main roads (motorway, trunk, primary, secondary). Greys are tints of the seaborn muted grey #797979.
-Output cache/basemap_osm.npz: rgb uint8, 1440 x 1440 (25 m), UTM 30N, x 676-712 km, y 4210-4246 km."""
+Output cache/basemap_osm.npz: rgb uint8 and sea bool, 1440 x 1440 (25 m), UTM 30N, x 676-712 km, y 4210-4246 km."""
 import json
 import numpy as np
 from rasterio.features import rasterize
@@ -52,8 +52,9 @@ rgb[burn([g.buffer(0) for g in built])] = C_BUILT
 for k in ("secondary", "primary", "trunk", "motorway"):
     rgb[burn([l.buffer(WIDTH[k] / 2) for l in roads.get(k, [])])] = C_ROAD
 rgb[burn(water)] = C_WATER
-rgb[burn([sea])] = C_WATER
+sea_px = burn([sea])
+rgb[sea_px] = C_WATER
 import os; os.makedirs("cache", exist_ok=True)
-np.savez_compressed("cache/basemap_osm.npz", rgb=rgb, source="(c) OpenStreetMap contributors, ODbL; Overpass API 2026-12-21")
+np.savez_compressed("cache/basemap_osm.npz", rgb=rgb, sea=sea_px, source="(c) OpenStreetMap contributors, ODbL; Overpass API 2026-12-21")
 print("coast lines", len(coast), "sea km2 in window %.1f" % (sea.intersection(box(X0, Y0, X1, Y1)).area / 1e6),
       "| built", len(built), "| roads", {k: len(v) for k, v in roads.items()}, "| water", len(water))
